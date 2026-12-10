@@ -1,0 +1,39 @@
+{
+  "name": "dsh-novel-desk",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "keywords": ["dsh", "deepseek-harness", "plugin", "novel", "writing"],
+  "scripts": {
+    "test": "node tests/host.test.mjs && node tests/client.test.mjs"
+  },
+  "type": "module",
+  "description": "Novel Desk: a right-side writing desk for long-form fiction, with grouped manuscript folders and one-click AI drafting into the session.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/en.json",
+    "locale/zh.json",
+    "docs/DETAIL.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
